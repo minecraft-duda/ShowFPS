@@ -5,5 +5,8 @@
     "option.showfps.enabled": "Show FPS",
     "option.showfps.background": "Show Background",
     "option.showfps.color_by_fps": "Color by FPS",
-    "option.showfps.color_by_fps.tooltip": "Red (<60), Green (60-120), Blue (>120)"
+    "option.showfps.color_by_fps.tooltip": "Red (<60), Green (60-120), Blue (>120)",
+    "option.showfps.pos_x": "X Position",
+    "option.showfps.pos_y": "Y Position",
+    "option.showfps.scale": "Scale"
 }

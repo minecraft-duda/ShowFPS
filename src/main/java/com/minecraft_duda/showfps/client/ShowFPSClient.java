@@ -6,7 +6,6 @@ import com.minecraft_duda.showfps.client.key.ShowFPSKeyBinds;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -14,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public class ShowFPSClient implements ClientModInitializer {
-    private static final int PADDING = 10;
     private static ShowFPSClient instance;
     private ShowFPSConfig config;
 
@@ -31,10 +29,8 @@ public class ShowFPSClient implements ClientModInitializer {
         );
     }
 
-    private void renderFpsHud(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private void renderFpsHud(GuiGraphicsExtractor graphics) {
         if (!config.enabled) return;
-
-        deltaTracker.getGameTimeDeltaTicks();
 
         Minecraft client = Minecraft.getInstance();
         if (client.getDebugOverlay().showDebugScreen()) return;
@@ -52,14 +48,23 @@ public class ShowFPSClient implements ClientModInitializer {
         Font font = client.font;
         int textWidth = font.width(fpsText);
         int textHeight = font.lineHeight;
-        int x = PADDING;
-        int y = PADDING;
+
+        int x = Math.max(0, config.posX);
+        int y = Math.max(0, config.posY);
+        float scale = (float) Math.max(0.25, config.scale);
+
+        var pose = graphics.pose();
+        pose.pushMatrix();
+        pose.translate(x, y);
+        pose.scale(scale, scale);
 
         if (config.showBackground) {
-            graphics.fill(x - 2, y - 2, x + textWidth + 2, y + textHeight + 2, 0x80000000);
+            graphics.fill(-2, -2, textWidth + 2, textHeight + 2, 0x80000000);
         }
 
-        graphics.text(font, Component.literal(fpsText), x, y, color, true);
+        graphics.text(font, Component.literal(fpsText), 0, 0, color, true);
+
+        pose.popMatrix();
     }
 
     public static ShowFPSClient getInstance() { return instance; }

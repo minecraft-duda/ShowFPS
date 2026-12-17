@@ -18,6 +18,9 @@ public class ShowFPSConfig {
 	public boolean enabled = true;
 	public boolean showBackground = true;
 	public boolean colorByFps = true;
+	public int posX = 10;
+	public int posY = 10;
+	public double scale = 1.0;
 
 	public static ShowFPSConfig load() {
 		ShowFPSConfig config = new ShowFPSConfig();
@@ -28,6 +31,9 @@ public class ShowFPSConfig {
 				if (obj.has("enabled")) config.enabled = obj.get("enabled").getAsBoolean();
 				if (obj.has("showBackground")) config.showBackground = obj.get("showBackground").getAsBoolean();
 				if (obj.has("colorByFps")) config.colorByFps = obj.get("colorByFps").getAsBoolean();
+				if (obj.has("posX")) config.posX = obj.get("posX").getAsInt();
+				if (obj.has("posY")) config.posY = obj.get("posY").getAsInt();
+				if (obj.has("scale")) config.scale = obj.get("scale").getAsDouble();
 			} catch (IOException e) {
 				ShowFPS.LOGGER.error("Failed to load config", e);
 			}
@@ -43,6 +49,9 @@ public class ShowFPSConfig {
 			obj.addProperty("enabled", enabled);
 			obj.addProperty("showBackground", showBackground);
 			obj.addProperty("colorByFps", colorByFps);
+			obj.addProperty("posX", posX);
+			obj.addProperty("posY", posY);
+			obj.addProperty("scale", scale);
 			Files.writeString(CONFIG_PATH, GSON.toJson(obj));
 		} catch (IOException e) {
 			ShowFPS.LOGGER.error("Failed to save config", e);
